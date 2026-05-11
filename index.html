@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incident Triage Assistant — Rules &amp; Playbook</title>
+  <meta name="description" content="Classify incident severity, get diagnostic checks, and generate triage checklists from alert payloads." />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚨</text></svg>" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-badge">
+        <span class="pulse-dot"></span>
+        Incident Response
+      </div>
+      <h1 class="app-title">Triage Assistant</h1>
+      <p class="app-subtitle">Paste an alert payload to classify severity, get diagnostic checks, and generate a triage checklist.</p>
+      <div class="stats-bar">
+        <div class="stat-item">
+          <span class="stat-value" id="rules-count">0</span>
+          <span>Rules</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="scenarios-count">0</span>
+          <span>Scenarios</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value" id="checks-count">0</span>
+          <span>Checks</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Grid -->
+    <main class="main-grid">
+      <!-- Left: Input Panel -->
+      <div class="input-panel">
+        <div class="panel-header">
+          <span class="panel-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Alert Payload (JSON)
+          </span>
+          <span class="json-indicator" id="json-valid-indicator"></span>
+        </div>
+
+        <!-- Error Banner -->
+        <div class="error-banner hidden" id="error-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+          <span id="error-message"></span>
+        </div>
+
+        <textarea class="json-editor" id="json-input" spellcheck="false"></textarea>
+
+        <div class="panel-actions">
+          <button class="btn btn-primary" id="analyze-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            Analyze &amp; Triage
+          </button>
+          <button class="btn" id="clear-btn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            Clear
+          </button>
+          <button class="btn" id="export-btn" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export
+          </button>
+          <button class="btn" id="copy-btn" disabled>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            Copy
+          </button>
+        </div>
+
+        <!-- Sample Scenarios -->
+        <div class="scenarios-section">
+          <div class="scenarios-label">Sample Scenarios</div>
+          <div id="scenario-cards"></div>
+        </div>
+      </div>
+
+      <!-- Right: Results -->
+      <div>
+        <div id="results-panel" class="hidden"></div>
+        <div id="empty-state" class="empty-state">
+          <div class="empty-icon">🔍</div>
+          <div class="empty-title">No incident analyzed yet</div>
+          <div class="empty-desc">Paste an alert JSON payload on the left, or click a sample scenario to get started.</div>
+          <div class="empty-shortcut">
+            <span class="kbd">Ctrl</span>+<span class="kbd">Enter</span> to analyze
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/rules.js"></script>
+  <script src="js/sample-scenarios.js"></script>
+  <script src="js/triage-engine.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
